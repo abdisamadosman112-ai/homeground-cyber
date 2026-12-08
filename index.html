@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeground Cyber – Cyber Essentials prep for small UK businesses</title>
+<meta name="description" content="Free 5-minute Cyber Essentials readiness check for UK micro and small businesses, plus plain-English help to pass first time under the 2026 (Danzell / v3.3) rules.">
+<style>
+  :root{--ink:#14202b;--muted:#5a6772;--line:#dde3e8;--bg:#f6f8fa;--card:#fff;--brand:#0f6b5c;--brand-2:#e6f2ef;--warn:#b4451f;--warn-bg:#fbece6;--ok:#1d7a3e;--ok-bg:#e7f5ec;--amber:#8a6200;--amber-bg:#fbf3dc}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--brand)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;letter-spacing:-.01em;font-size:18px;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--brand)}
+  nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+  .hero{padding:56px 0 32px}
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+  h2{font-size:26px;letter-spacing:-.01em;margin:48px 0 12px}
+  h3{font-size:18px;margin:0 0 6px}
+  .lead{font-size:19px;color:var(--muted);max-width:640px}
+  .btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:0;font-size:16px;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+  .note{background:var(--brand-2);border-radius:10px;padding:16px 18px;margin:24px 0;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .price{font-size:30px;font-weight:700;margin:6px 0}
+  .price small{font-size:14px;font-weight:400;color:var(--muted)}
+  .card ul{padding-left:18px;margin:10px 0 0}
+  .card.featured{border:2px solid var(--brand)}
+  /* quiz */
+  #check{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:16px}
+  .section-title{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);font-weight:700;margin:26px 0 8px}
+  .q{padding:14px 0;border-top:1px solid var(--line)}
+  .q p{margin:0 0 8px}
+  .q .help{font-size:14px;color:var(--muted);margin-top:-4px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts label{border:1.5px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:15px;user-select:none}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts input:checked+span{font-weight:600}
+  .opts label:has(input:checked){border-color:var(--brand);background:var(--brand-2)}
+  .af{display:inline-block;font-size:11px;font-weight:700;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  #result{display:none;margin-top:24px}
+  .verdict{border-radius:12px;padding:18px 20px;margin-bottom:16px}
+  .verdict.red{background:var(--warn-bg);color:var(--warn)}
+  .verdict.amber{background:var(--amber-bg);color:var(--amber)}
+  .verdict.green{background:var(--ok-bg);color:var(--ok)}
+  .verdict h3{color:inherit;font-size:20px}
+  .bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:15px}
+  .bar .name{width:190px;flex:none}
+  .bar .track{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+  .bar .fill{height:100%;background:var(--brand)}
+  .fix{border-left:4px solid var(--line);padding:6px 0 6px 14px;margin:12px 0}
+  .fix.fatal{border-color:var(--warn)}
+  .fix strong{display:block}
+  .fix span{font-size:15px;color:var(--muted)}
+  footer{margin-top:64px;padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted);background:var(--card)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  @media print{header,nav,.no-print,footer{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Homeground <span>Cyber</span></a>
+  <nav class="no-print"><a href="#check-start">Free check</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <h1>Pass Cyber Essentials first time, without paying a consultant £500.</h1>
+  <p class="lead">Plain-English help for UK businesses with 1–49 staff. Take the free 5-minute check, see exactly what would fail, and fix it yourself, or let us walk you through it.</p>
+  <p><a class="btn" href="#check-start">Start the free check</a> &nbsp; <a class="btn secondary" href="#pricing">See prices</a></p>
+  <div class="note"><strong>Why now:</strong> the government's Cyber Essentials First Step Fund pays <strong>75% of the assessment fee</strong> for eligible UK businesses with under 250 staff that haven't been certified in the last four years. You must buy the assessment <strong>before 31 March 2027</strong>, or sooner if the money runs out. <a href="https://www.gov.uk/government/publications/cyber-essentials-funding-package/cyber-essentials-funding-package" rel="noopener">Official details on GOV.UK</a>.</div>
+</section>
+
+<section>
+  <h2>Who needs Cyber Essentials?</h2>
+  <div class="grid">
+    <div class="card"><h3>Bidding for public contracts</h3>Many central government and council contracts require it, especially cleaning, security, care, transport, IT and training suppliers.</div>
+    <div class="card"><h3>Big clients asking</h3>Larger customers increasingly ask suppliers for a certificate before they sign.</div>
+    <div class="card"><h3>Cheaper insurance</h3>Eligible certified organisations can get free cyber liability cover arranged through IASME.</div>
+  </div>
+</section>
+
+<section id="check-start">
+  <h2>Free readiness check</h2>
+  <p>25 quick questions about how your business uses computers, phones and online accounts. Answer honestly. <strong>Nothing you enter leaves your browser.</strong> We don't store or send your answers.</p>
+  <form id="check" onsubmit="return false"></form>
+  <div id="result"></div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <p>The certification fee is paid separately to the official certification body. These prices are for our help getting you ready.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Free check</h3>
+      <div class="price">£0</div>
+      <ul><li>The check above</li><li>Your personal fix list</li><li>Links to our step-by-step guides</li></ul>
+    </div>
+    <div class="card featured">
+      <h3>Prep Pack</h3>
+      <div class="price">£149 <small>one-off</small></div>
+      <ul><li>Short online form about your business</li><li>Your tailored action plan, in priority order</li><li>Device and software register, filled in</li><li>Ready-to-use policies (accounts, passwords, updates, devices, firewall rules)</li><li>Step-by-step guides for your exact setup (Microsoft 365 / Google, Windows / Mac, phones)</li><li>Email help until you submit</li></ul>
+    </div>
+    <div class="card">
+      <h3>Done With You</h3>
+      <div class="price">£249 <small>one-off</small></div>
+      <ul><li>Everything in the Prep Pack</li><li>Two video calls (45 min)</li><li>We go through the official question set with you before you submit</li><li>Help with any fixes the assessor asks for</li></ul>
+    </div>
+  </div>
+  <p style="margin-top:18px"><a class="btn" href="intake.html">Get started</a> &nbsp; <span style="color:var(--muted);font-size:15px">Fill in a short questionnaire and email it to <strong class="contact-email">us (address coming this week)</strong>. We reply within 1 working day.</span></p>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Are you a certification body?</summary><p>No. We help you get ready. Your assessment is marked by an independent, IASME-licensed certification body, and only it can award the certificate. We're not affiliated with the NCSC or IASME.</p></details>
+  <details><summary>Do you guarantee a pass?</summary><p>No one honestly can, because the assessor decides. What we do is make sure you understand every question, fix the things that cause automatic fails, and help with any changes the assessor asks for.</p></details>
+  <details><summary>What changed in 2026?</summary><p>Since 27 April 2026, assessments use the Requirements for IT Infrastructure v3.3 (the "Danzell" question set). The big ones: multi-factor authentication on <em>every</em> cloud service that offers it, and installing high-risk or critical updates within 14 days, are now automatic-fail questions. Cloud services can no longer be left out of scope.</p></details>
+  <details><summary>We still have Windows 10 PCs. Is that a problem?</summary><p>Very likely. Software must be supported by its maker. Windows 10 support has ended unless you pay Microsoft for Extended Security Updates. Unsupported devices must be upgraded, replaced or kept completely off the internet.</p></details>
+  <details><summary>Do staff's personal phones count?</summary><p>Yes, if they're used to get to work email or files. Phones used only for calls, texts or an authenticator app don't count.</p></details>
+  <details><summary>How much does certification itself cost?</summary><p>The official fee depends on your size and is set by IASME. If you qualify for the First Step Fund, the government pays 75% of it until 31 March 2027 or until the funding runs out.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  Homeground Cyber. Guidance only, not certification, legal or professional advice. Cyber Essentials is a UK government scheme run by the NCSC with IASME. We are independent and not affiliated with either. Requirements are summarised in our own words from the NCSC's Requirements for IT Infrastructure v3.3 (April 2026). Always check the official documents.<br><br>
+  Privacy: this site sets no cookies and the readiness check runs entirely in your browser.
+</div></footer>
+
+<script>
+// Each question: id, section, text, help, autofail(bool), fix text. Answer "yes" = good.
+const Q = [
+ ["Scope: what counts",[
+  ["s1","Do you have a list of every laptop, desktop, tablet and phone used for work, including staff's own phones that open work email or files?","Personal phones used only for calls, texts or an authenticator app don't count.",false,"Make a device list: who uses it, make, operating system and version. Staff's own phones that open work email count. Our Prep Pack includes a ready-made register."],
+  ["s2","Do you have a list of the online services you use for work (e.g. Microsoft 365, Google Workspace, Xero, Dropbox, your booking system)?","Since April 2026, cloud services can't be left out of scope.",false,"List every online service with a work login. Each one must be in scope, and each one that offers MFA must have it switched on."],
+ ]],
+ ["Firewalls",[
+  ["f1","Is the built-in firewall switched on for every Windows PC and Mac?","Windows: Windows Security → Firewall. Mac: System Settings → Network → Firewall.",false,"Turn on the built-in firewall on every computer. It's free and already installed."],
+  ["f2","Has the admin password on your office router or firewall been changed from the one printed on the sticker?","",false,"Log in to the router and change the admin password to a long, unique one (three random words works). Or turn off remote admin entirely."],
+  ["f3","Is the router's admin page blocked from the internet (only reachable inside the office)?","If you're unsure, it's usually off by default on broadband routers. Choose Not sure and we'll check.",false,"Switch off 'remote management' in the router settings unless you have a written business need and MFA on it."],
+  ["f4","If anyone has opened ports or port forwarding on the router (e.g. for CCTV or a till), is each one written down with the reason and who approved it?","Choose Yes if no ports have been opened.",false,"Write down every inbound rule, the business reason and who approved it. Remove any rule nobody needs."],
+ ]],
+ ["Secure configuration",[
+  ["c1","Does every computer, tablet and phone need a PIN, password, fingerprint or face to unlock?","A PIN must be at least 6 digits.",false,"Set a screen lock on every device: a PIN of 6+ digits, a password, or biometrics. Make sure it locks after 10 wrong tries or slows guessing."],
+  ["c2","Have you removed accounts nobody uses (old staff, guest accounts) and software nobody needs?","",false,"Delete or disable guest accounts, old staff accounts and unused software on every device and online service."],
+  ["c3","Have all default or easy-to-guess passwords been changed (printers, CCTV, Wi-Fi kit, software)?","",false,"Change every default password on anything connected to the internet, including printers, cameras and NAS boxes."],
+ ]],
+ ["Security updates",[
+  ["u1","Is every computer running a version of Windows or macOS that still gets security updates?","Windows 10 is out of support unless you pay Microsoft for Extended Security Updates. Macs usually get updates for the latest 3 macOS versions.",false,"Upgrade or replace unsupported computers (Windows 10 without paid ESU, older macOS). Or keep them completely off the internet and out of scope. This is the most common reason small firms fail."],
+  ["u2","Is every work phone and tablet still getting security updates from Apple, Google or Samsung?","Older iPhones and many Android phones over 4–5 years old stop getting updates.",false,"Check each phone's update status. Replace phones that no longer get updates, or stop using them for work email and files."],
+  ["u3","Are automatic updates switched on for operating systems, browsers and apps wherever possible?","",false,"Turn on automatic updates on every device and app that supports it. This alone handles most of the 14-day rule."],
+  ["u4","Are high-risk or critical security updates for Windows, macOS, phones and router/firewall firmware always installed within 14 days?","",true,"AUTOMATIC FAIL if not. Turn on auto-updates, restart machines weekly, and check router firmware monthly. Our Stay Ready reminders can help."],
+  ["u5","Are high-risk or critical updates for your apps (browsers, Office, PDF readers, accounting software, plugins) installed within 14 days?","",true,"AUTOMATIC FAIL if not. Turn on auto-update in each app, remove apps you don't use, and check monthly."],
+  ["u6","Is all your software licensed (paid for or properly free) and still supported by its maker?","",false,"Remove cracked, pirated or abandoned software. Everything in scope must be licensed and still get fixes."],
+ ]],
+ ["User access",[
+  ["a1","Does every person have their own login (no shared usernames and passwords)?","",false,"Give everyone their own account. Shared logins break the rules and make it impossible to remove one person's access."],
+  ["a2","Is multi-factor authentication (a code, app prompt or passkey as well as the password) switched on for EVERY online service that offers it, for every user?","Includes free services such as Gmail or Dropbox if used for work.",true,"AUTOMATIC FAIL if not. Switch on MFA for every user on every cloud service that offers it. Start with email (Microsoft 365 / Google), then banking, accounting and file storage."],
+  ["a3","Do people with admin rights use a separate admin account only for admin tasks (not for email or web browsing)?","On a small business PC this usually means everyday staff accounts are 'Standard', not 'Administrator'.",false,"Make everyday accounts standard users. Keep a separate admin account just for installing software and changing settings."],
+  ["a4","When someone leaves or changes role, are their accounts and access removed promptly?","",false,"Have a simple leaver checklist: disable email, cloud apps, device logins and shared passwords on their last day."],
+  ["a5","Do you have a simple process for creating and approving new accounts?","Even 'the owner approves every new account by email' counts.",false,"Write a one-line rule for who approves new accounts, and keep a record. Our Prep Pack includes a template."],
+  ["a6","Where passwords are used without MFA, are they at least 12 characters (or 8+ with common passwords blocked)? And do you NOT force regular password changes?","",false,"Use long passwords (three random words), a password manager, and stop forcing regular changes. Lock accounts after 10 wrong tries."],
+ ]],
+ ["Malware protection",[
+  ["m1","Does every Windows PC and Mac have anti-malware switched on and updating (Microsoft Defender or the Mac's built-in protection counts)?","",false,"Make sure Microsoft Defender (or another antivirus) is on and up to date on every Windows PC. Keep Macs updated so their built-in protection works."],
+  ["m2","Does your anti-malware or browser block known dangerous websites?","Microsoft Defender SmartScreen and Safari/Chrome Safe Browsing do this when switched on.",false,"Turn on web protection (SmartScreen in Edge/Windows, Safe Browsing in Chrome, fraudulent website warning in Safari)."],
+  ["m3","Do phones and tablets only install apps from the official app stores?","",false,"Only install apps from the Apple App Store or Google Play. Block 'unknown sources' on Android."],
+ ]],
+ ["Good practice (not marked, but strongly advised)",[
+  ["b1","Is your important data backed up automatically, with a copy kept off-site or in the cloud?","",false,"Turn on automatic backups (e.g. OneDrive / Google Drive / a backup service). Unplug USB backup drives when not in use."],
+ ]],
+];
+
+const form=document.getElementById('check');
+let html='';
+Q.forEach(([sec,qs])=>{
+  html+=`<div class="section-title">${sec}</div>`;
+  qs.forEach(([id,text,help,af])=>{
+    html+=`<div class="q"><p>${text}${af?'<span class="af">AUTO-FAIL</span>':''}</p>${help?`<p class="help">${help}</p>`:''}
+    <div class="opts">${['yes','no','unsure'].map(v=>`<label><input type="radio" name="${id}" value="${v}"><span>${v==='unsure'?'Not sure':v[0].toUpperCase()+v.slice(1)}</span></label>`).join('')}</div></div>`;
+  });
+});
+html+=`<p style="margin-top:22px"><button class="btn" id="go">See my results</button></p>`;
+form.innerHTML=html;
+
+document.getElementById('go').addEventListener('click',()=>{
+  const res=document.getElementById('result');
+  let fatal=[],fixes=[],secScores=[],answered=0,total=0;
+  Q.forEach(([sec,qs])=>{
+    let good=0,count=0;
+    qs.forEach(([id,text,help,af,fix])=>{
+      total++;
+      const a=(form.querySelector(`input[name="${id}"]:checked`)||{}).value;
+      if(a) answered++;
+      if(sec.startsWith('Good practice')){ if(a!=='yes') fixes.push([text,fix,false]); return; }
+      count++;
+      if(a==='yes') good++;
+      else (af?fatal:fixes).push([text,fix,af]);
+    });
+    if(count) secScores.push([sec,good,count]);
+  });
+  if(answered<total*0.6){ alert('Please answer at least most of the questions. "Not sure" is fine.'); return; }
+  const marked=secScores.reduce((s,x)=>s+x[2],0), good=secScores.reduce((s,x)=>s+x[1],0);
+  let cls,title,msg;
+  if(fatal.length){cls='red';title='Not ready yet: you would likely fail automatically';msg='At least one automatic-fail item needs fixing before you submit. The good news: these are usually settings, not spending.';}
+  else if(fixes.filter(f=>!f[0].includes('backed up')).length>3){cls='amber';title='Getting there: some gaps to close';msg='No automatic fails, but several items an assessor would mark down. Most can be fixed in an afternoon.';}
+  else {cls='green';title='Looking good: you\'re close to ready';msg='Check the remaining items, gather your device and software list, and you can apply.';}
+  let out=`<div class="verdict ${cls}"><h3>${title}</h3>${msg}<br><strong>${good} of ${marked}</strong> marked items in place.</div>`;
+  out+='<div class="card"><h3>By area</h3>'+secScores.map(([s,g,c])=>`<div class="bar"><span class="name">${s}</span><span class="track"><span class="fill" style="width:${Math.round(g/c*100)}%;display:block"></span></span><span>${g}/${c}</span></div>`).join('')+'</div>';
+  if(fatal.length) out+='<h3 style="margin-top:22px;color:var(--warn)">Fix these first (automatic fails)</h3>'+fatal.map(f=>`<div class="fix fatal"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+  if(fixes.length) out+='<h3 style="margin-top:22px">Your other fixes</h3>'+fixes.map(f=>`<div class="fix"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
+  out+=`<div class="note no-print" style="margin-top:24px"><strong>Want this done properly?</strong> The <a href="#pricing">Prep Pack (£149)</a> turns this list into a tailored plan, a filled-in device register, ready-made policies and step-by-step guides for your exact setup. <br><br><button class="btn secondary" onclick="window.print()">Print or save my results</button></div>`;
+  res.innerHTML=out; res.style.display='block'; res.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>

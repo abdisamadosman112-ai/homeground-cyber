@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homeground Cyber – Prep Pack questionnaire</title>
+<style>
+body{font:16px/1.55 -apple-system,Segoe UI,Arial,sans-serif;color:#14202b;background:#f6f8fa;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;margin:0 0 6px} h2{font-size:19px;margin:28px 0 8px;color:#0f6b5c}
+.card{background:#fff;border:1px solid #dde3e8;border-radius:12px;padding:18px 20px;margin:12px 0}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid #c8d0d7;border-radius:7px;font:inherit;box-sizing:border-box}
+table{width:100%;border-collapse:collapse} td{padding:3px} td input,td select{padding:7px}
+.btn{background:#0f6b5c;color:#fff;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.small{background:#e6f2ef;color:#0f6b5c;padding:6px 12px;font-size:14px}
+.help{font-size:14px;color:#5a6772;font-weight:400}
+#out{display:none;white-space:pre-wrap;font:12px monospace;background:#fff;border:1px solid #dde3e8;padding:12px;border-radius:8px;max-height:260px;overflow:auto}
+</style></head><body><div class="wrap">
+<h1>Prep Pack questionnaire</h1>
+<p>About 15 minutes. If you don't know an answer, choose "Not sure" and we'll help you find it. When you're done, press <strong>Download my answers</strong> and email the file to <strong class="contact-email">us (address coming this week)</strong>.</p>
+
+<div class="card"><h2>Your business</h2>
+<label>Business name<input id="business_name"></label>
+<label>Your name<input id="contact_name"></label>
+<label>Number of staff<input id="staff_count" type="number" min="1"></label>
+<label>What you do<input id="sector" placeholder="e.g. commercial cleaning"></label>
+<label>Why you need Cyber Essentials<input id="reason" placeholder="e.g. council tender, client request, insurance"></label>
+</div>
+
+<div class="card"><h2>Office internet</h2>
+<label>Do you have an office or shop with its own internet connection?<select id="has_office"><option value="true">Yes</option><option value="false">No, we all work from home or on the move</option></select></label>
+<label>Router make and model <span class="help">(on a sticker on the box, e.g. "BT Smart Hub 2")</span><input id="router"></label>
+<label>Has the router's admin password been changed from the sticker one?<select id="router_pw"><option value="false">No / not sure</option><option value="true">Yes</option></select></label>
+<label>Is "remote management" switched off on the router?<select id="remote_admin"><option value="unsure">Not sure</option><option value="true">Yes, it's off</option><option value="false">No, it's on</option></select></label>
+<label>Has anyone set up port forwarding (e.g. for CCTV or a till)? List them, one per line.<textarea id="ports" rows="2" placeholder="Leave blank if none"></textarea></label>
+</div>
+
+<div class="card"><h2>Devices</h2>
+<p class="help">Every laptop, desktop, tablet and phone used for work, including staff's own phones if they open work email or files.<br>Windows: Settings → System → About. Mac: Apple menu → About This Mac. iPhone: Settings → General → About. Android: Settings → About phone.</p>
+<table id="devices"><tr><th>Who uses it</th><th>Type</th><th>Make</th><th>System + version</th><th>Owned by</th></tr></table>
+<button class="btn small" onclick="addDev()">+ Add device</button>
+</div>
+
+<div class="card"><h2>Online services</h2>
+<p class="help">Every online service with a work login: email, accounting, file storage, rota, booking, CRM, banking.</p>
+<table id="clouds"><tr><th>Service</th><th>Offers 2-step / MFA?</th><th>Is it on for everyone?</th></tr></table>
+<button class="btn small" onclick="addCloud()">+ Add service</button>
+<label>Which email system do you use?<select id="email_platform"><option>Microsoft 365</option><option>Google Workspace</option><option>Other / personal Gmail or Outlook</option></select></label>
+</div>
+
+<div class="card"><h2>How you work</h2>
+<label>Software installed on computers <span class="help">(one per line: Office, Chrome, Adobe Reader, Sage...)</span><textarea id="software" rows="4"></textarea></label>
+<label>Do any staff share a login?<select id="shared"><option value="true">Yes, some</option><option value="false">No, everyone has their own</option></select></label>
+<label>Do people use an administrator account for everyday work?<select id="admin"><option value="true">Yes / not sure</option><option value="false">No, everyday accounts are standard users</option></select></label>
+<label>Are automatic updates on for everything?<select id="auto"><option value="some">Some things</option><option value="yes">Yes, everything</option><option value="no">No / not sure</option></select></label>
+<label>Antivirus used<input id="av" value="Microsoft Defender"></label>
+<label>How is your data backed up?<input id="backups" placeholder="e.g. OneDrive only, external drive, backup service"></label>
+</div>
+
+<p><button class="btn" onclick="save()">Download my answers</button></p>
+<p class="help">Your answers are saved only to your own computer as a file. Nothing is sent anywhere until you email it to us.</p>
+<pre id="out"></pre>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function addDev(){const r=$('devices').insertRow();r.innerHTML='<td><input></td><td><select><option>Laptop</option><option>Desktop</option><option>Phone</option><option>Tablet</option><option>Server</option></select></td><td><input></td><td><input placeholder="e.g. Windows 11 Pro 25H2"></td><td><select><option>Company</option><option>Personal (BYOD)</option></select></td>';}
+function addCloud(){const r=$('clouds').insertRow();r.innerHTML='<td><input></td><td><select><option value="true">Yes</option><option value="false">No</option><option value="unsure">Not sure</option></select></td><td><select><option value="no">No</option><option value="some">Some users</option><option value="yes">Yes, everyone</option><option value="unsure">Not sure</option></select></td>';}
+for(let i=0;i<3;i++)addDev(); for(let i=0;i<3;i++)addCloud();
+function rows(id){return [...$(id).rows].slice(1).map(r=>[...r.querySelectorAll('input,select')].map(e=>e.value.trim()));}
+function save(){
+ const d={business_name:$('business_name').value.trim()||'My Business',contact_name:$('contact_name').value.trim(),staff_count:+$('staff_count').value||null,
+ sector:$('sector').value,reason:$('reason').value,
+ office:{has_office:$('has_office').value==='true',router:$('router').value,router_admin_password_changed:$('router_pw').value==='true',
+   remote_admin_off:$('remote_admin').value==='true'?true:$('remote_admin').value,port_forwards:$('ports').value.split('\n').map(s=>s.trim()).filter(Boolean)},
+ email_platform:$('email_platform').value,
+ cloud_services:rows('clouds').filter(r=>r[0]).map(r=>({name:r[0],mfa_available:r[1]!=='false',mfa_on:r[2]})),
+ devices:rows('devices').filter(r=>r[0]||r[3]).map(r=>({user:r[0],type:r[1],make:r[2],os:r[3]||'Unknown',owner:r[4]})),
+ software:$('software').value.split('\n').map(s=>s.trim()).filter(Boolean),
+ shared_logins:$('shared').value==='true',admin_used_daily:$('admin').value==='true',auto_updates:$('auto').value,antivirus:$('av').value,backups:$('backups').value};
+ const txt=JSON.stringify(d,null,2);$('out').textContent=txt;$('out').style.display='block';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+ a.download=(d.business_name.replace(/[^A-Za-z0-9]+/g,'-'))+'-intake.json';a.click();
+}
+</script></body></html>
